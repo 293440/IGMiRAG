@@ -1,0 +1,54 @@
+#==============================================================================
+# AI Model Configuration
+#==============================================================================
+model_config:
+  service_provider: openai           # OpenAI-compatible chat service
+  service_url: ""  # Leave blank to read OPENAI_BASE_URL (or use the OpenAI default)
+  model_name: gpt-4o-mini             # Model name for text generation
+  api_keys: ""  # Leave blank to read OPENAI_API_KEY
+  temperature: 0                      # Temperature parameter for text generation
+  max_tokens: 15000                   # Maximum tokens to generate
+  rate_limit: 2                     # Maximum concurrent requests; raise for larger jobs if appropriate
+
+embedding_config:
+  service_provider: openai_embedding  # Embedding service provider
+  service_url: ""  # Leave blank to read OPENAI_BASE_URL (or use the OpenAI default)
+  embedding_model_name: text-embedding-3-small        # Model name for text embeddings
+  api_keys: ""  # Leave blank to read OPENAI_API_KEY
+  rate_limit: 2                     # Maximum concurrent requests; raise for larger jobs if appropriate
+
+
+#==============================================================================
+# Document Processing Configuration
+#==============================================================================
+config:
+  # Basic Settings
+  main_folder: .                    # Relative to this YAML file, not the shell working directory
+  language: English                  # Document processing language
+  docu_type: mixed                  # Demo uses UTF-8 .txt; benchmark corpus JSON is also supported
+  
+  # Chunking Settings
+  chunk_size: 780                    # Size of text chunks for processing, it is recommended to use 780 or 1024.
+  overlap_size: 64                   # Size of the overlapping part of the sliding window for processing, it is recommended to use 64 or 128.
+  embedding_batch_size: 50           # Batch size for embedding processing
+
+  # Build Index Settings
+  max_loop_iter: 1                   # The number of iterations using LLM to extract knowledge units
+
+  # UI Settings
+  use_tqdm: False                    # Enable/disable progress bars
+  use_rich: True                     # Enable/disable rich text formatting
+  
+  # HNSW Index Settings
+  space: l2                         # Distance metric for HNSW (l2, cosine)
+  dim: 1536                         # Embedding dimension (must match embedding model)
+  m: 50                             # Number of connections per layer in HNSW
+  ef: 200                           # Size of dynamic candidate list in HNSW
+  m0: ~                             # Number of bi-directional links in HNSW
+  
+  # Search Server Settings
+  min_top_k: 5                      # Number of minimum topk for global semantic retrieval
+  base_top_k: 12                    # Number of base topk for dual-focus retrieval
+  unit_top_k: 5                     # Amplification coefficient for knowledge units
+  text_top_k: 2                     # Amplification coefficient for raw chunks
+  cross_node: 10                    # Number of cross nodes to return

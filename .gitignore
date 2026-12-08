@@ -1,0 +1,48 @@
+# Python environments and generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+
+# Local credentials and configuration copies
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.yml
+**/IGMi_config.yaml
+!/Test/IGMi_config.yaml
+!/IGMiRAG/config/IGMi_config.yaml
+
+# Local runs and generated demo artifacts
+/runs/
+/Test/cache/
+/Test/info/
+/Test/records/
+/Test/results/
+/Test/eval/
+
+# Internal drafts and personal account tools
+/rebuttal*.md
+/api_cost.py
