@@ -35,8 +35,9 @@ desktop.ini
 !/Test/IGMi_config.yaml
 !/IGMiRAG/config/IGMi_config.yaml
 
-# Local runs and generated demo artifacts
+# Local runs and generated outputs
 /runs/
+/results/
 /Test/cache/
 /Test/info/
 /Test/records/

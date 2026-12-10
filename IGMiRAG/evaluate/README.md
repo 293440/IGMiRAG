@@ -100,7 +100,6 @@ Use `--help` to list evaluation options. Create a new run directory for each
 corpus, model, or index configuration. The [data guide](reproduce/README.md)
 describes dataset files and corpus formats.
 
-Saved experimental results are available in [results/](../../results/).
-The `p_value_caculate.py` and `p_value_aigc.py` scripts compare per-question
-scores. Set their dataset and result paths, with scores aligned to the same
-question order.
+To compare per-question scores, set the dataset selection and result-file
+paths inside `p_value_caculate.py` or `p_value_aigc.py` to your own result
+files. Align the scores to the same question order.

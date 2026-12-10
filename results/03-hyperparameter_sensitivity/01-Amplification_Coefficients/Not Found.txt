@@ -1,1 +1,0 @@
-We found that the result file of u4c1 was lost because it was covered by u4c2.

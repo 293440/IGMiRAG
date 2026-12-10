@@ -1,1 +1,0 @@
-Due to the limitation of the size of supplementary materials, we only report here the evaluation scores of IGMiRAG on all benchmarks, as well as the retrieved content and answers, in order to provide you with more intuitive textual information.

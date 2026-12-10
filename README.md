@@ -5,7 +5,7 @@
 [Paper (arXiv)](https://arxiv.org/abs/2602.07525) | [PDF](https://arxiv.org/pdf/2602.07525) | [Citation](#citation)
 
 This repository provides the research implementation of IGMiRAG, prepared
-benchmark inputs, evaluation tools, and saved experimental results.
+benchmark inputs, and evaluation tools.
 
 ## Overview
 
@@ -155,8 +155,7 @@ commands, judge configuration, and output locations.
 | `IGMiRAG/evaluate/` | Evaluation utilities, prepared benchmarks, and detailed guides |
 | `Test/` | Sample corpus and demo configuration |
 | `doc/` | Framework and intuition figures |
-| `results/` | Saved main, ablation, parameter-sensitivity, and additional experiments |
-| `p_value_caculate.py`, `p_value_aigc.py` | Analysis scripts for saved per-question scores |
+| `p_value_caculate.py`, `p_value_aigc.py` | Statistical analysis of user-supplied per-question scores |
 
 `runs/` holds local corpora, configurations, and outputs. The `.gitignore`
 excludes this directory, generated demo outputs, logs, and editor settings.
