@@ -1,4 +1,4 @@
-# IGMiRAG
+# IGMiRAG[AAAI-2027]
 
 **Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Memory**
 
@@ -166,9 +166,9 @@ If you use IGMiRAG in your research, please cite:
 
 ```bibtex
 @misc{hou2026igmirag,
-  title = {{IGMiRAG}: Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Memory},
+  title = {{IGMiRAG}: Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Evidence},
   author = {Xingliang Hou and Yuyan Liu and Qi Sun and Haoxiu Wang and
-            Hao Hu and Shaoyi Du and Zhiqiang Tian},
+            Hao Hu and Yaoyue Zheng and Zhiqiang Tian},
   year = {2026},
   eprint = {2602.07525},
   archivePrefix = {arXiv},
