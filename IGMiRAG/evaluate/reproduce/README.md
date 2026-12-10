@@ -19,10 +19,9 @@ CLI. The small introductory demo uses `Test/input/` instead.
 
 ## Corpus formats
 
-Copy only the matching **corpus** into a new run's `input/` directory. Keep the
-question files here; the evaluators find them relative to their Python modules.
-Putting question or answer files into `input/` would mix evaluation targets into
-the retrieval corpus.
+Copy the matching corpus into a new run's `input/` directory. Question and
+reference-answer files stay here and are loaded automatically by the evaluators
+through paths relative to their Python modules.
 
 The document reader supports two prepared JSON formats:
 
@@ -32,11 +31,10 @@ The document reader supports two prepared JSON formats:
   `unique_contexts` in the filename because the reader uses it to select this
   format.
 
-Use UTF-8 JSON. Arbitrary JSON structures are not supported by this reader.
+Save files as UTF-8 JSON using one of these schemas.
 
 ## Sampling
 
 The QA CLI samples 1000 questions by default; the explanatory-QA CLI samples 100.
-Both use seed 77. `--limit` changes the question count, not the amount of corpus
-indexed. These prepared files and the saved `results/` outputs do not by
-themselves establish that a new run reproduces all paper results.
+Both use seed 77. `--limit` sets the number of sampled questions; indexing uses
+the supplied corpus.

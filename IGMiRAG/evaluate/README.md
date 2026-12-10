@@ -5,14 +5,20 @@ Run all commands from the repository root. Evaluation builds an index,
 generates answers, and scores them; use a separate data directory and the
 matching corpus for each dataset.
 
-**`--limit` controls only the number of evaluation questions.** It does not
-reduce the corpus or indexing cost. Use the three-document demo in the
-[quick start](../../README.md#quick-start) for a small first run.
+`--limit` sets the number of sampled questions; indexing uses the supplied
+corpus. The [quick start](../../README.md#quick-start) provides a three-document
+build-and-query example.
 
 ## Short-answer QA
 
-Dataset choices are `popqa`, `musique`, `hotpotqa`, and `2wikimultihopqa`.
-Create the PopQA data directory:
+Simple QA and multi-hop QA both use `IGMiRAG.evaluate.eval4qa_demo`.
+For each dataset, the default sample size is 1000 questions, selected with
+seed 77 and scored with Exact Match and F1. Use `--limit` to choose a sample
+size within the available dataset.
+
+### Simple QA
+
+The dataset is `popqa`. Create the PopQA data directory:
 
 ```sh
 python -m IGMiRAG.config --folder runs/popqa
@@ -36,10 +42,13 @@ Then evaluate:
 python -m IGMiRAG.evaluate.eval4qa_demo --config runs/popqa/IGMi_config.yaml --dataset popqa --limit 10
 ```
 
-The default sample size is 1000 questions, selected with seed 77 and scored with
-Exact Match and F1. The requested count must not exceed the available examples.
-For another QA dataset, use its matching `{dataset}_corpus.json`, a separate run
-directory, and the corresponding `--dataset` value.
+### Multi-hop QA
+
+Dataset choices are `musique`, `hotpotqa`, and `2wikimultihopqa`.
+Follow the same workflow above with the matching `{dataset}_corpus.json`,
+a separate run directory, and the corresponding `--dataset` value. For
+example, HotpotQA uses `hotpotqa_corpus.json`, `runs/hotpotqa/`, and
+`--dataset hotpotqa`.
 
 ## Explanatory QA
 
@@ -69,8 +78,7 @@ python -m IGMiRAG.evaluate.eval4AIGC_demo --config runs/mix/IGMi_config.yaml --d
 
 For Pathology, use `pathology_unique_contexts.json`, a separate run directory,
 and `--dataset pathology`. The default sample size is 100 questions, selected
-with seed 77. The model-based judge makes additional API requests and uses the
-following environment variables:
+with seed 77. Configure the model-based judge with these environment variables:
 
 | Variable | Fallback |
 | --- | --- |
@@ -79,21 +87,20 @@ following environment variables:
 | `IGMIRAG_JUDGE_MODEL` | `gpt-4o-mini` |
 
 The existing scoring procedure reports Exact Match, Recall, Precision, and F1.
-The bundled questions are loaded automatically; generating new questions is
-not required for this workflow.
+The evaluator loads the bundled questions automatically.
 
 ## Reuse an index and locate outputs
 
-Use `--skip-build` only with a completed index for the same corpus and model
+Add `--skip-build` to reuse a completed index for the same corpus and model
 settings. `--save-name` selects the run's output name. Query records and answers
 are stored under the data directory's `records/` and `results/`; evaluation
 scores are stored under `eval/eval4qa/` or `eval/eval4AIGC/`.
 
-All evaluation entrypoints provide `--help`. For changes to corpus contents,
-models, or index settings, build in a new data directory because incremental
-updates and cache recovery have
-[known limitations](../../docs/usage.md#troubleshooting).
+Use `--help` to list evaluation options. Create a new run directory for each
+corpus, model, or index configuration. The [data guide](reproduce/README.md)
+describes dataset files and corpus formats.
 
-See the [data guide](reproduce/README.md) for dataset files and corpus formats,
-and [validation and reproducibility](../../docs/validation.md) for the scope of
-the checks and saved experimental records.
+Saved experimental results are available in [results/](../../results/).
+The `p_value_caculate.py` and `p_value_aigc.py` scripts compare per-question
+scores. Set their dataset and result paths, with scores aligned to the same
+question order.

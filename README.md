@@ -2,57 +2,51 @@
 
 **Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Memory**
 
-IGMiRAG organizes knowledge in a Hierarchical Heterogeneous Hypergraph (HHHG)
-and retrieves it through an intuition-inspired strategy followed by
-preference-aware bidirectional diffusion. This repository contains the research
-implementation, evaluation tools, prepared benchmark inputs, and saved results.
+[Paper (arXiv)](https://arxiv.org/abs/2602.07525) | [PDF](https://arxiv.org/pdf/2602.07525) | [Citation](#citation)
+
+This repository provides the research implementation of IGMiRAG, prepared
+benchmark inputs, evaluation tools, and saved experimental results.
+
+## Overview
+
+IGMiRAG organizes entities and relations at multiple granularities in a
+Hierarchical Heterogeneous Hypergraph (HHHG). Query analysis guides memory
+anchor selection and retrieval depth, while preference-aware bidirectional
+diffusion connects abstract knowledge with supporting details. Semantic and
+lexical retrieval jointly support anchor selection and context construction.
 
 [![Intuition-inspired memory and reasoning](doc/human_intuition.png)](doc/human_intuition.pdf)
 
-*Click the figure to view the PDF.*
-
-The framework combines:
-
-- **Hierarchical memory:** entities and relations at multiple granularities,
-  connected through hyperedges.
-- **Strategy-guided retrieval:** query analysis selects memory anchors and
-  guides the depth and scope of retrieval.
-- **Preference-aware bidirectional diffusion:** retrieval explores abstract
-  knowledge and supporting details across memory layers.
-- **Dual-focus retrieval:** semantic and lexical retrieval support anchor
-  selection and context construction.
+*Intuition behind the memory and reasoning process. Click the figure to view the PDF.*
 
 ![IGMiRAG framework](doc/IGMiRAG_framework.png)
 
 ## Installation
 
-Use **Python 3.10**. Installation and the documented entrypoints have been
-checked in a clean Python 3.10 environment on Windows. Run all commands from the
-**repository root**, containing `requirements.txt`, `Test/`, and `IGMiRAG/`.
+Use **Python 3.10**. Clone the repository, install the dependencies, and run the
+module commands from the repository root.
 
 ```sh
+git clone https://github.com/293440/IGMiRAG.git
+cd IGMiRAG
 conda create -n igmirag310 python=3.10 -y
 conda activate igmirag310
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Use the module commands below; no `PYTHONPATH` or IDE import-path changes are
-required. Python 3.12 and the legacy Gemini provider branches are not supported
-by this setup.
-
-## Quick start
+## Quick Start
 
 ### 1. Configure API access
 
-[Test/IGMi_config.yaml](Test/IGMi_config.yaml) uses `gpt-4o-mini` and
-`text-embedding-3-small` with 1536-dimensional embeddings. The service must
-support structured chat output and the selected embedding model.
+The [demo configuration](Test/IGMi_config.yaml) uses `gpt-4o-mini` and
+`text-embedding-3-small` with 1536-dimensional embeddings. Configure an
+OpenAI-compatible service with structured chat output and embedding support.
 
-The committed `api_keys` and `service_url` fields are empty strings (`""`). They
-read `OPENAI_API_KEY` and `OPENAI_BASE_URL` when empty; nonempty YAML values take
-precedence. **Fill in your key below before running.** For a custom endpoint,
-fill in and uncomment the base-URL line; otherwise leave that variable unset.
+The template leaves `api_keys` and `service_url` empty (`""`) to read
+`OPENAI_API_KEY` and `OPENAI_BASE_URL` from the environment. Nonempty YAML values
+take precedence. Fill in your API key below; for a custom endpoint, fill in
+and uncomment the base-URL line.
 
 PowerShell:
 
@@ -68,14 +62,13 @@ export OPENAI_API_KEY=""
 # export OPENAI_BASE_URL=""
 ```
 
-Keep real credentials out of committed files. See the
-[configuration guide](docs/usage.md#api-configuration) for model settings and
-environment-variable behavior.
+With `OPENAI_BASE_URL` unset and `service_url` empty, the client uses its default
+endpoint. Store local configuration files under `runs/`.
 
 ### 2. Build and query
 
-`Test/input/` contains three short fictional documents. The demo makes real API
-requests and can incur charges. Build the index and enter `y` when prompted:
+`Test/input/` contains three short fictional documents. Build the index with
+the configured models and enter `y` when prompted:
 
 ```sh
 python -m IGMiRAG.build.demo_build --config Test/IGMi_config.yaml
@@ -87,25 +80,60 @@ After the build reaches `FINISHED`, ask a question:
 python -m IGMiRAG.query.demo_query --config Test/IGMi_config.yaml --question "In what year was the Aurora Project launched?"
 ```
 
-The expected key fact is **2019**. Generated files stay under `Test/`.
-For your own nonempty UTF-8 text files, create a separate data directory:
+The expected key fact is **2019**. The sample index, query records, and answers
+are saved under `Test/cache/`, `Test/records/`, and `Test/results/`. Use `--help`
+for query options, including `--mode search` and `--save-name`.
+
+## Data Preparation
+
+### Prepared benchmarks
+
+The repository includes prepared retrieval corpora and question files:
+
+| Task | Data directory | Corpus files |
+| --- | --- | --- |
+| Simple and multi-hop QA | [dataset_multihop/](IGMiRAG/evaluate/reproduce/dataset_multihop/) | `{dataset}_corpus.json` for `popqa`, `musique`, `hotpotqa`, and `2wikimultihopqa` |
+| Explanatory QA | [dataset_textbook/](IGMiRAG/evaluate/reproduce/dataset_textbook/) | `mix_unique_contexts.json`, `pathology_unique_contexts.json` |
+
+Create a run directory for each dataset and copy its corpus into
+`runs/<dataset>/input/`. The evaluators load question and reference-answer files
+automatically from their bundled locations. See the
+[data guide](IGMiRAG/evaluate/reproduce/README.md) for file layouts and JSON formats.
+
+### Your own corpus
+
+Create a data directory and configuration:
 
 ```sh
 python -m IGMiRAG.config --folder runs/my_corpus
 ```
 
-Follow [Using your own corpus](docs/usage.md#using-your-own-corpus) to add inputs
-and run with the new configuration. Query options and output paths are also
-documented in the [usage guide](docs/usage.md).
+Add nonempty UTF-8 `.txt` files directly to `runs/my_corpus/input/`, then run:
+
+```sh
+python -m IGMiRAG.build.demo_build --config runs/my_corpus/IGMi_config.yaml
+python -m IGMiRAG.query.demo_query --config runs/my_corpus/IGMi_config.yaml --question "Your question"
+```
+
+`config.main_folder` is resolved relative to the YAML file. With the generated
+`main_folder: .`, inputs and outputs stay alongside that configuration. Use a
+new data directory when changing the corpus, model, or index settings. When
+changing the embedding model, set `config.dim` to its vector dimension.
 
 ## Evaluation
 
-| Task | Datasets | Default question count | Guide |
+| Task | Datasets | Metrics | Guide |
 | --- | --- | --- | --- |
-| Short-answer QA | `popqa`, `musique`, `hotpotqa`, `2wikimultihopqa` | 1000 | [QA evaluation](IGMiRAG/evaluate/README.md#short-answer-qa) |
-| Explanatory QA | `mix`, `pathology` | 100 | [Explanatory-QA evaluation](IGMiRAG/evaluate/README.md#explanatory-qa) |
+| Simple QA | `popqa` | EM, F1 | [Simple-QA evaluation](IGMiRAG/evaluate/README.md#simple-qa) |
+| Multi-hop QA | `musique`, `hotpotqa`, `2wikimultihopqa` | EM, F1 | [Multi-hop-QA evaluation](IGMiRAG/evaluate/README.md#multi-hop-qa) |
+| Explanatory QA | `mix`, `pathology` | EM, Recall, Precision, F1 (LLM-based) | [Explanatory-QA evaluation](IGMiRAG/evaluate/README.md#explanatory-qa) |
 
-For example, run PopQA in PowerShell after configuring API access:
+Simple and multi-hop QA sample **1000 questions per dataset** by default;
+explanatory QA samples **100**. Both evaluators use sampling seed **77**.
+For explanatory QA, EM, Recall, and Precision are LLM-assigned scores;
+F1 is calculated from the latter two.
+
+For example, evaluate 10 PopQA questions in PowerShell after configuring API access:
 
 ```powershell
 python -m IGMiRAG.config --folder runs/popqa
@@ -113,39 +141,39 @@ Copy-Item IGMiRAG/evaluate/reproduce/dataset_multihop/popqa_corpus.json runs/pop
 python -m IGMiRAG.evaluate.eval4qa_demo --config runs/popqa/IGMi_config.yaml --dataset popqa --limit 10
 ```
 
-**`--limit` controls the question count, not the corpus size or indexing cost.**
-Use `--skip-build` only with a completed index for the same corpus and model
-settings. The [evaluation guide](IGMiRAG/evaluate/README.md) includes Bash
-commands, judge configuration, sampling, and output locations.
+`--limit` sets the number of sampled questions; indexing uses the supplied
+corpus. Add `--skip-build` to reuse a completed index for the same corpus and
+model settings. The [evaluation guide](IGMiRAG/evaluate/README.md) includes Bash
+commands, judge configuration, and output locations.
 
-## Known limitations
-
-- **Incremental updates and cache recovery:** content changes under unchanged
-  filenames can be missed, and cache validation can delete existing cache files.
-  Build changed corpora or configurations in a new data directory.
-- **API failures:** some extraction loops can retry indefinitely when no result
-  is returned. Monitor usage and stop repeated failures before correcting the
-  API configuration or quota.
-- **Inputs:** use nonempty UTF-8 text or the documented corpus JSON formats.
-  Markdown and empty-text handling are incomplete. See
-  [troubleshooting](docs/usage.md#troubleshooting) for further details.
-
-The demo exercises the pipeline; it does not reproduce the full paper results.
-See [validation and reproducibility](docs/validation.md) for tested workflows,
-offline checks, and the scope of the saved experimental records.
-
-## Repository contents
+## Repository Contents
 
 | Path | Contents |
 | --- | --- |
 | `IGMiRAG/build/`, `IGMiRAG/query/` | Index construction, retrieval, and answer generation |
 | `IGMiRAG/config/`, `IGMiRAG/utils/prompt/` | Configuration and prompts |
-| `IGMiRAG/evaluate/` | Evaluation utilities and prepared benchmark inputs |
-| `Test/`, `tests/` | Sample corpus and offline regression checks |
-| `doc/`, `docs/` | Figures and detailed documentation |
+| `IGMiRAG/evaluate/` | Evaluation utilities, prepared benchmarks, and detailed guides |
+| `Test/` | Sample corpus and demo configuration |
+| `doc/` | Framework and intuition figures |
 | `results/` | Saved main, ablation, parameter-sensitivity, and additional experiments |
 | `p_value_caculate.py`, `p_value_aigc.py` | Analysis scripts for saved per-question scores |
 
-Keep private corpora and local configurations under `runs/`. The `.gitignore`
-excludes local runs, demo outputs, logs, and editor settings while keeping the
-sample inputs, blank templates, benchmark files, and saved paper results.
+`runs/` holds local corpora, configurations, and outputs. The `.gitignore`
+excludes this directory, generated demo outputs, logs, and editor settings.
+
+## Citation
+
+If you use IGMiRAG in your research, please cite:
+
+```bibtex
+@misc{hou2026igmirag,
+  title = {{IGMiRAG}: Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Memory},
+  author = {Xingliang Hou and Yuyan Liu and Qi Sun and Haoxiu Wang and
+            Hao Hu and Shaoyi Du and Zhiqiang Tian},
+  year = {2026},
+  eprint = {2602.07525},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.IR},
+  url = {https://arxiv.org/abs/2602.07525}
+}
+```
