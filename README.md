@@ -19,7 +19,7 @@ lexical retrieval jointly support anchor selection and context construction.
 
 *Intuition behind the memory and reasoning process. Click the figure to view the PDF.*
 
-![IGMiRAG framework](doc/IGMiRAG_framework.png)
+[![IGMiRAG framework](doc/IGMiRAG-framework_v4.png)](doc/IGMiRAG-framework_v4.pdf)
 
 ## Installation
 
