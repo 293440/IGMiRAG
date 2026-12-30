@@ -1,6 +1,6 @@
 # IGMiRAG[AAAI-2027]
 
-**Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Memory**
+**Intuition-Guided Retrieval-Augmented Generation with Adaptive Mining of In-Depth Evidence**
 
 [Paper (arXiv)](https://arxiv.org/abs/2602.07525) | [PDF](https://arxiv.org/pdf/2602.07525) | [Citation](#citation)
 
