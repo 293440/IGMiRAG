@@ -14,7 +14,7 @@ benchmark inputs, and evaluation tools.
 *Intuition behind the memory and reasoning process.*
 
 IGMiRAG organizes entities and relations at multiple granularities in a
-Hierarchical Heterogeneous Hypergraph (H^{3}G). Query analysis guides memory
+Hierarchical Heterogeneous Hypergraph (H3G). Query analysis guides memory
 anchor selection and retrieval depth, while preference-aware bidirectional
 diffusion connects abstract knowledge with supporting details. Semantic and
 lexical retrieval jointly support anchor selection and context construction.
