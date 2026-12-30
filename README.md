@@ -9,15 +9,15 @@ benchmark inputs, and evaluation tools.
 
 ## Overview
 
+[![Intuition-inspired memory and reasoning](doc/human_intuition.png)](doc/human_intuition.pdf)
+
+*Intuition behind the memory and reasoning process.*
+
 IGMiRAG organizes entities and relations at multiple granularities in a
-Hierarchical Heterogeneous Hypergraph (HHHG). Query analysis guides memory
+Hierarchical Heterogeneous Hypergraph (H^{3}G). Query analysis guides memory
 anchor selection and retrieval depth, while preference-aware bidirectional
 diffusion connects abstract knowledge with supporting details. Semantic and
 lexical retrieval jointly support anchor selection and context construction.
-
-[![Intuition-inspired memory and reasoning](doc/human_intuition.png)](doc/human_intuition.pdf)
-
-*Intuition behind the memory and reasoning process. Click the figure to view the PDF.*
 
 [![IGMiRAG framework](doc/IGMiRAG-framework_v4.png)](doc/IGMiRAG-framework_v4.pdf)
 
